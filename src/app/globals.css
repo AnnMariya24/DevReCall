@@ -47,3 +47,22 @@ button,input,textarea,select{font-size:inherit}
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #a18cff;outline-offset:2px}
 @media(max-width:800px){.content{padding:26px 20px 34px}.page-heading h1{font-size:27px}}
 @media(max-width:560px){.content{padding:23px 15px 30px}.page-heading h1{font-size:25px}.page-heading{gap:12px}.stat-card{height:108px;padding:13px}.project-card-open{padding:15px}.tabs{gap:16px}.tabs button{font-size:10px}.icon-btn{width:38px;height:38px}.mobile-menu{width:38px;height:38px}}
+
+/* Brief, atmospheric entry and restrained content motion. */
+.splash{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#211b39 0,#11121c 34%,#0b0d12 72%);gap:0}
+.splash:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,#000,transparent 68%)}
+.splash-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.splash-particles i{position:absolute;left:calc((var(--i)*37 + 5)%100*1%);top:calc((var(--i)*61 + 9)%100*1%);width:calc(2px + (var(--i)%3)*1px);height:calc(2px + (var(--i)%3)*1px);border-radius:50%;background:#c4baff;opacity:calc(.22 + (var(--i)%5)*.1);box-shadow:0 0 10px #9c86ff;animation:particle-drift calc(4s + (var(--i)%7)*.7s) ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.28s)}
+.splash-orbit{position:absolute;width:270px;height:270px;border:1px solid #a38aff17;border-radius:50%;animation:orbit-turn 28s linear infinite}.splash-orbit:after{content:"";position:absolute;top:35px;left:35px;width:5px;height:5px;border-radius:50%;background:#c3b7ff;box-shadow:0 0 15px 4px #917bff88}.orbit-one{transform:rotate(18deg) scaleX(1.45)}.orbit-two{transform:rotate(-42deg) scaleX(.75);animation-direction:reverse;border-color:#61c7dd17}.splash-mark{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#a18cff,#6250df);display:grid;place-items:center;color:white;box-shadow:0 0 50px #8b73ff55,0 8px 30px #0008;animation:mark-arrive .65s cubic-bezier(.2,.8,.2,1) both}
+.splash-wordmark{display:flex;margin-top:19px;font:800 27px/1.2 var(--display);letter-spacing:-1.4px}.splash-wordmark span{opacity:0;transform:translateY(13px);animation:letter-arrive .38s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.28s + var(--i)*.055s)}
+.splash-caption{margin-top:8px;color:#9590aa;font-size:11px;letter-spacing:.03em;opacity:0;animation:fade-in .5s .9s forwards}.splash-progress{width:118px;height:2px;border-radius:2px;background:#ffffff12;margin-top:23px;overflow:hidden}.splash-progress i{display:block;height:100%;width:42%;background:linear-gradient(90deg,#7764e9,#c5b8ff);box-shadow:0 0 10px #9c84ff;animation:progress-sweep 1.2s ease-in-out infinite alternate}
+.page-heading,.stats-grid,.section-head,.project-grid,.dashboard-bottom{animation:content-rise .55s cubic-bezier(.2,.7,.2,1) both}.stats-grid{animation-delay:.07s}.section-head{animation-delay:.12s}.project-grid{animation-delay:.16s}.dashboard-bottom{animation-delay:.22s}
+.project-card,.surface-card,.stat-card,.recall-project{transition:transform .22s cubic-bezier(.2,.7,.2,1),border-color .22s,box-shadow .22s}.project-card:hover,.recall-project:hover{transform:translateY(-3px)}
+@keyframes particle-drift{from{transform:translate3d(-8px,9px,0);opacity:.2}to{transform:translate3d(14px,-17px,0);opacity:.8}}
+@keyframes orbit-turn{to{rotate:360deg}}
+@keyframes mark-arrive{from{opacity:0;transform:scale(.78) rotate(-8deg);filter:blur(4px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes letter-arrive{to{opacity:1;transform:translateY(0)}}
+@keyframes fade-in{to{opacity:1}}
+@keyframes progress-sweep{to{transform:translateX(180%);width:54%}}
+@keyframes content-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.splash-wordmark span{opacity:1;transform:none}}
