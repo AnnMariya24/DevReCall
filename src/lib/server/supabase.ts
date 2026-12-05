@@ -4,8 +4,8 @@ import { bearerToken, ServiceError, type CreateProjectInput } from '@/lib/servic
 type SupabaseUser = { id: string; email?: string };
 
 function config() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_ANON_KEY;
+  const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_ANON_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!url || !key) throw new ServiceError(503, 'SERVICE_NOT_CONFIGURED', 'The DevRecall service is not configured.');
   return { url: url.replace(/\/$/, ''), key };
 }

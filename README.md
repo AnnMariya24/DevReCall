@@ -58,7 +58,9 @@ The version 1 project/fact API, CLI browser-pairing flow, revision and conflict 
 
 ### Service foundation status
 
-The API foundation now has `GET /api/v1/me`, project list/create/read routes, and current-fact listing routes. It expects server-only `SUPABASE_URL` and `SUPABASE_ANON_KEY`, plus a Supabase user access token in the request's Bearer header. Apply `supabase/migrations/0001_project_service.sql` to a Supabase project with Auth enabled before using it. Database row-level security scopes records to project membership. The existing browser demo still uses localStorage and does not sign in or call these endpoints yet; CLI login, fact writes/sync, conflict preview/apply, and automated live-database isolation tests remain future work.
+The API foundation now has `GET /api/v1/me`, project list/create/read routes, and current-fact listing routes. It reads the Supabase URL and Publishable key from the `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` variables (or compatible server aliases), plus a Supabase user access token in the request's Bearer header. Apply `supabase/migrations/0001_project_service.sql` to a Supabase project with Auth enabled before using it. Database row-level security scopes records to project membership. The existing browser demo still uses localStorage and does not sign in or call these endpoints yet; CLI login, fact writes/sync, conflict preview/apply, and automated live-database isolation tests remain future work.
+
+Supabase browser/server SSR helpers and session-refresh middleware are now present. Copy `.env.example` to `.env.local` and fill in the Supabase Project URL and Publishable key. `.env.local` is gitignored. The current dashboard has not yet been replaced or connected to Supabase; sign-in/sign-out UI and browser-to-API project data integration are still needed.
 
 ## Sample data
 
