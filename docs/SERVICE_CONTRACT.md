@@ -1,6 +1,6 @@
 # DevRecall service contract (v1 proposal)
 
-Status: implementation proposal. No remote API or account service is implemented yet.
+Status: contract proposal with a partial Supabase-backed API foundation. Full fact preview/apply, CLI pairing, and remote sync are not implemented yet.
 
 ## 1. Product boundary
 
@@ -119,6 +119,10 @@ All project routes enforce membership and role checks on the server. No endpoint
 | `POST /api/v1/cli/sessions:revoke` | Revoke current CLI session | Authenticated session |
 
 Documents/notes get analogous project-scoped `GET/POST/PATCH/DELETE` endpoints after fact sync is stable. Team/membership endpoints, Git endpoints, webhooks, file uploads, and repository hosting are out of v1.
+
+### Implemented API subset
+
+The current code implements `GET /me`, `GET/POST /projects`, `GET /projects/{projectId}`, and `GET /projects/{projectId}/facts`. These routes require a Supabase user access token as `Authorization: Bearer …`, verify it via Supabase Auth, and query PostgREST with the same caller token so PostgreSQL row-level security filters each project. Project creation uses the transactional `create_project_with_owner` database function. Fact writes, project edits, the preview/apply endpoints, idempotency handling, and CLI pairing remain pending. The API fails with `503 SERVICE_NOT_CONFIGURED` until `SUPABASE_URL` and `SUPABASE_ANON_KEY` are configured on the server.
 
 ### Preview/apply payloads
 

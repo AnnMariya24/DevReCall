@@ -54,7 +54,11 @@ The staged product roadmap and safety requirements are in [`AGENTS.md`](AGENTS.m
 
 ## Proposed hosted service contract
 
-The version 1 project/fact API, CLI browser-pairing flow, revision and conflict policy, validation requirements, and open deployment decisions are documented in [`docs/SERVICE_CONTRACT.md`](docs/SERVICE_CONTRACT.md). The database and authentication recommendation is recorded in [`docs/adr/0001-postgres-and-managed-oidc.md`](docs/adr/0001-postgres-and-managed-oidc.md). These are proposals; remote sync and authentication are not implemented by the local prototype.
+The version 1 project/fact API, CLI browser-pairing flow, revision and conflict policy, validation requirements, and open deployment decisions are documented in [`docs/SERVICE_CONTRACT.md`](docs/SERVICE_CONTRACT.md). The database and authentication recommendation is recorded in [`docs/adr/0001-postgres-and-managed-oidc.md`](docs/adr/0001-postgres-and-managed-oidc.md). The service foundation is partial; see its current implementation status below.
+
+### Service foundation status
+
+The API foundation now has `GET /api/v1/me`, project list/create/read routes, and current-fact listing routes. It expects server-only `SUPABASE_URL` and `SUPABASE_ANON_KEY`, plus a Supabase user access token in the request's Bearer header. Apply `supabase/migrations/0001_project_service.sql` to a Supabase project with Auth enabled before using it. Database row-level security scopes records to project membership. The existing browser demo still uses localStorage and does not sign in or call these endpoints yet; CLI login, fact writes/sync, conflict preview/apply, and automated live-database isolation tests remain future work.
 
 ## Sample data
 
