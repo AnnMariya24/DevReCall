@@ -39,6 +39,19 @@ The current runnable MVP is local-first. It does not require Supabase or OpenAI 
 
 Supabase authentication/database and a server-side OpenAI Responses API route are not configured in this starter. Do not enter passwords, signing credentials, API keys, or private keys into project notes or configuration.
 
+## Local `dev` CLI prototype
+
+The first CLI prototype is local-only. From a project directory, run `npm run cli -- scan` to preview supported metadata, `npm run cli -- init` to create a `.devrecall/project.json` local link after confirmation, `npm run cli -- add` to save a manually entered non-secret fact, or `npm run cli -- status` to view the link. It currently detects basic Flutter, React Native, React, Next.js, and Node.js project identity, with limited Flutter Android/iOS identifiers. It reads manifests and platform project files only; it does not upload source code, connect to an API, authenticate, or run Git commands. Detected values are evidence from files, not a guarantee that the project builds.
+
+To try the CLI from this repository:
+
+```bash
+npm run cli -- --help
+npm run cli -- scan
+```
+
+The staged product roadmap and safety requirements are in [`AGENTS.md`](AGENTS.md).
+
 ## Sample data
 
 The included Emirates Concrete ERP, FreshCart Mobile, and SwiftDelivery projects are fictional presentation data. Some SwiftDelivery values are explicitly marked as samples. Replace them with verified project details for real use.

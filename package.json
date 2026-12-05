@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start --hostname 0.0.0.0",
     "lint": "tsc --noEmit",
-    "test": "node --test"
+    "test": "node --test",
+    "cli": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types src/cli/index.ts"
   },
   "dependencies": {
     "next": "15.5.9",
