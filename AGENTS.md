@@ -6,9 +6,9 @@ DevRecall is the project context and control plane for software teams. The web a
 ## Delivery roadmap
 Implement the product in small, reviewable stages. Keep this roadmap current as stages land.
 
-1. **Define the metadata contract and CLI workflow.** Document project identity, detected facts and provenance, `dev init`, `dev scan`, `dev add`, and publish/sync semantics. Unknown values stay empty; scans preview changes before applying them.
+1. **Define the metadata contract and CLI workflow.** Documented in `docs/SERVICE_CONTRACT.md` with the proposed API, identity, facts/provenance, sync semantics, and conflict policy. Continue to keep the local CLI's `init`, `scan`, `add`, and `status` behavior aligned; unknown values stay empty and scans preview changes before applying them.
 2. **Build a local CLI prototype.** Detect a limited set of project types and platforms from known files, show evidence and a confirmation preview, and save a local DevRecall link. Do not upload source files or secrets.
-3. **Add authenticated service storage.** Design and implement API, account authentication, authorization, persistent project/fact records, and revision history before enabling remote sync.
+3. **Add authenticated service storage.** Implement the proposed API, account authentication, authorization, persistent project/fact records, and revision history before enabling remote sync. See `docs/adr/0001-postgres-and-managed-oidc.md` for the proposed storage/auth choice and remaining deployment decisions.
 4. **Connect the web workspace.** Put browser storage behind a data-access boundary and make the UI work with persistent service records while retaining a clearly labeled local demo mode.
 5. **Add Git-aware context.** Start with explicit, read-only branch/status/commit summaries. Consider write actions only with clear previews and confirmation.
 6. **Expand detectors and collaboration.** Add ecosystems, organizations, membership, permissions, and audit history as the data contract matures.

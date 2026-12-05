@@ -19,6 +19,10 @@ pnpm-debug.log*
 .env.*
 !.env.example
 
+# DevRecall local credentials (project link files are non-secret)
+/.devrecall/auth.json
+/.devrecall/auth/
+
 # OS / editor files
 .DS_Store
 Thumbs.db

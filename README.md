@@ -52,6 +52,10 @@ npm run cli -- scan
 
 The staged product roadmap and safety requirements are in [`AGENTS.md`](AGENTS.md).
 
+## Proposed hosted service contract
+
+The version 1 project/fact API, CLI browser-pairing flow, revision and conflict policy, validation requirements, and open deployment decisions are documented in [`docs/SERVICE_CONTRACT.md`](docs/SERVICE_CONTRACT.md). The database and authentication recommendation is recorded in [`docs/adr/0001-postgres-and-managed-oidc.md`](docs/adr/0001-postgres-and-managed-oidc.md). These are proposals; remote sync and authentication are not implemented by the local prototype.
+
 ## Sample data
 
 The included Emirates Concrete ERP, FreshCart Mobile, and SwiftDelivery projects are fictional presentation data. Some SwiftDelivery values are explicitly marked as samples. Replace them with verified project details for real use.
